@@ -79,7 +79,7 @@ export default function Calculator() {
 
   const ResultRow = ({ label, value, unit = "" }: { label: string; value: number | null | undefined; unit?: string }) => (
     <div className="flex justify-between py-3 border-b border-white/5">
-      <span className="text-[#6b7280] text-sm">{label}</span>
+      <span className="text-[#94a3b8] text-sm">{label}</span>
       <span className="font-mono text-white">{value != null ? value.toFixed(4) : "—"}{unit}</span>
     </div>
   );
@@ -90,32 +90,32 @@ export default function Calculator() {
         <h1 className="text-3xl md:text-5xl font-bold text-white">
           Bond <span className="gradient-text">Calculator</span>
         </h1>
-        <p className="text-lg text-[#6b7280] mt-3">Calculate YTM, duration, convexity, and more.</p>
+        <p className="text-lg text-[#94a3b8] mt-3">Calculate YTM, duration, convexity, and more.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-8 max-w-4xl">
         <div className="card space-y-5">
-          <h3 className="text-sm font-medium text-[#6b7280] uppercase tracking-wide">Inputs</h3>
+          <h3 className="text-sm font-medium text-[#94a3b8] uppercase tracking-wide">Inputs</h3>
           <div>
-            <label className="text-sm text-[#6b7280] block mb-2">Face Value ($)</label>
+            <label className="text-sm text-[#94a3b8] block mb-2">Face Value ($)</label>
             <input type="number" value={faceValue} onChange={(e) => setFaceValue(Number(e.target.value))} className="w-full" />
           </div>
           <div>
-            <label className="text-sm text-[#6b7280] block mb-2">Coupon Rate (%)</label>
+            <label className="text-sm text-[#94a3b8] block mb-2">Coupon Rate (%)</label>
             <input type="number" value={couponRate} onChange={(e) => setCouponRate(Number(e.target.value))} className="w-full" step="0.125" />
           </div>
           <div>
-            <label className="text-sm text-[#6b7280] block mb-2">Maturity Date</label>
+            <label className="text-sm text-[#94a3b8] block mb-2">Maturity Date</label>
             <input type="date" value={maturityDate} onChange={(e) => setMaturityDate(e.target.value)} className="w-full" />
           </div>
           <div>
-            <label className="text-sm text-[#6b7280] block mb-2">Market Price (% of par)</label>
+            <label className="text-sm text-[#94a3b8] block mb-2">Market Price (% of par)</label>
             <input type="number" value={marketPrice} onChange={(e) => setMarketPrice(Number(e.target.value))} className="w-full" step="0.01" />
           </div>
         </div>
 
         <div className="card">
-          <h3 className="text-sm font-medium text-[#6b7280] uppercase tracking-wide mb-4">Results</h3>
+          <h3 className="text-sm font-medium text-[#94a3b8] uppercase tracking-wide mb-4">Results</h3>
           {results ? (
             <div>
               <ResultRow label="Yield to Maturity" value={results.ytm} unit="%" />
@@ -128,7 +128,7 @@ export default function Calculator() {
               <ResultRow label="Dirty Price" value={results.dirtyPrice} />
             </div>
           ) : (
-            <p className="text-[#6b7280]">Enter valid inputs to see results</p>
+            <p className="text-[#94a3b8]">Enter valid inputs to see results</p>
           )}
         </div>
       </div>

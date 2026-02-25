@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --akem-darker: #050508;
-  --akem-dark: #0a0a12;
-  --akem-blue: #3b82f6;
+  --akem-darker: #080810;
+  --akem-dark: #0f0f1a;
+  --akem-surface: #16162a;
+  --akem-blue: #6366f1;
   --akem-purple: #8b5cf6;
   --akem-teal: #14b8a6;
   --akem-green: #22c55e;
-  --akem-muted: #6b7280;
-  --akem-red: #ef4444;
+  --akem-muted: #94a3b8;
+  --akem-red: #fb2c36;
 }
 
 body {
   background: var(--akem-darker);
-  color: #f1f5f9;
-  font-family: 'Inter', -apple-system, sans-serif;
+  color: #e2e8f0;
+  font-family: var(--font-inter, 'Inter'), system-ui, -apple-system, sans-serif;
 }
 
-* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) var(--akem-darker); }
+* { scrollbar-width: thin; scrollbar-color: rgba(139,92,246,0.3) var(--akem-darker); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(139,92,246,0.5); }
 
 .gradient-text {
-  background: linear-gradient(to right, var(--akem-blue), var(--akem-purple));
+  background: linear-gradient(135deg, var(--akem-blue), var(--akem-purple), var(--akem-teal));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -34,11 +39,19 @@ body {
   pointer-events: none;
 }
 
+.glow-purple {
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.3), 0 0 80px rgba(139, 92, 246, 0.1);
+}
+
 .card {
   border-radius: 1rem;
   border: 1px solid rgba(255,255,255,0.1);
   background: linear-gradient(to bottom, rgba(255,255,255,0.03), transparent);
   padding: 2rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover {
+  border-color: rgba(139,92,246,0.2);
 }
 
 .card-featured {
@@ -49,14 +62,15 @@ body {
 input, select {
   background: var(--akem-dark);
   border: 1px solid rgba(255,255,255,0.1);
-  color: #f1f5f9;
+  color: #e2e8f0;
   border-radius: 9999px;
   padding: 8px 16px;
   outline: none;
   font-size: 14px;
+  transition: border-color 0.2s;
 }
 input:focus, select:focus {
-  border-color: var(--akem-blue);
+  border-color: var(--akem-purple);
 }
 
 table { width: 100%; border-collapse: collapse; }
@@ -98,7 +112,7 @@ tr:hover { background: rgba(255,255,255,0.02); }
 .stat-number {
   font-size: 2rem;
   font-weight: 700;
-  background: linear-gradient(to right, var(--akem-blue), var(--akem-purple));
+  background: linear-gradient(135deg, var(--akem-blue), var(--akem-purple), var(--akem-teal));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

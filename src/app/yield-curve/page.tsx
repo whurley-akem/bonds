@@ -25,7 +25,7 @@ export default function YieldCurvePage() {
     const chart = createChart(chartRef.current, {
       width: chartRef.current.clientWidth,
       height: 420,
-      layout: { background: { color: "transparent" }, textColor: "#6b7280" },
+      layout: { background: { color: "transparent" }, textColor: "#94a3b8" },
       grid: { vertLines: { color: "rgba(255,255,255,0.03)" }, horzLines: { color: "rgba(255,255,255,0.03)" } },
       rightPriceScale: { borderColor: "rgba(255,255,255,0.05)" },
       timeScale: { borderColor: "rgba(255,255,255,0.05)" },
@@ -63,7 +63,7 @@ export default function YieldCurvePage() {
         <h1 className="text-3xl md:text-5xl font-bold text-white">
           Treasury <span className="gradient-text">Yield Curve</span>
         </h1>
-        <p className="text-lg text-[#6b7280] mt-3">Interactive yield curves with spread analysis.</p>
+        <p className="text-lg text-[#94a3b8] mt-3">Interactive yield curves with spread analysis.</p>
       </div>
 
       <div className="flex gap-3 flex-wrap mb-8">
@@ -74,7 +74,7 @@ export default function YieldCurvePage() {
             className={`px-4 py-2 rounded-full text-sm border transition-colors ${
               activeCurves.has(i)
                 ? "border-white/20 text-white"
-                : "border-white/5 text-[#6b7280] hover:border-white/10"
+                : "border-white/5 text-[#94a3b8] hover:border-white/10"
             }`}
             style={activeCurves.has(i) ? { borderColor: `${curve.color}60`, background: `${curve.color}15` } : {}}
           >
@@ -89,11 +89,11 @@ export default function YieldCurvePage() {
       </div>
 
       <div className="card mb-8">
-        <h3 className="text-sm font-medium text-[#6b7280] mb-4 uppercase tracking-wide">Current Key Rates</h3>
+        <h3 className="text-sm font-medium text-[#94a3b8] mb-4 uppercase tracking-wide">Current Key Rates</h3>
         <div className="flex gap-6 flex-wrap">
           {currentCurve.data.map((d) => (
             <div key={d.tenor} className="text-center">
-              <p className="text-xs text-[#6b7280] mb-1">{d.tenor}</p>
+              <p className="text-xs text-[#94a3b8] mb-1">{d.tenor}</p>
               <p className="font-mono font-medium text-white">{d.rate.toFixed(2)}%</p>
             </div>
           ))}
@@ -101,17 +101,17 @@ export default function YieldCurvePage() {
       </div>
 
       <div className="card">
-        <h3 className="text-sm font-medium text-[#6b7280] mb-4 uppercase tracking-wide">Spread Calculator</h3>
+        <h3 className="text-sm font-medium text-[#94a3b8] mb-4 uppercase tracking-wide">Spread Calculator</h3>
         <div className="flex items-center gap-4">
           <select value={spreadTo} onChange={(e) => setSpreadTo(e.target.value)} className="text-sm">
             {currentCurve.data.map((d) => <option key={d.tenor} value={d.tenor}>{d.tenor}</option>)}
           </select>
-          <span className="text-[#6b7280]">minus</span>
+          <span className="text-[#94a3b8]">minus</span>
           <select value={spreadFrom} onChange={(e) => setSpreadFrom(e.target.value)} className="text-sm">
             {currentCurve.data.map((d) => <option key={d.tenor} value={d.tenor}>{d.tenor}</option>)}
           </select>
-          <span className="text-[#6b7280]">=</span>
-          <span className={`text-xl font-bold font-mono ${Number(spread) >= 0 ? "text-[#22c55e]" : "text-[#ef4444]"}`}>
+          <span className="text-[#94a3b8]">=</span>
+          <span className={`text-xl font-bold font-mono ${Number(spread) >= 0 ? "text-[#22c55e]" : "text-[#fb2c36]"}`}>
             {spread} bps
           </span>
         </div>

@@ -33,15 +33,16 @@ export default function Dashboard() {
   return (
     <div className="relative">
       {/* Glow orbs */}
-      <div className="glow-orb w-96 h-96 bg-[#3b82f6] -top-20 -left-40" />
+      <div className="glow-orb w-96 h-96 bg-[#6366f1] -top-20 -left-40" />
       <div className="glow-orb w-80 h-80 bg-[#8b5cf6] top-40 -right-20" />
+      <div className="glow-orb w-64 h-64 bg-[#14b8a6] bottom-20 left-1/3" />
 
       {/* Hero */}
       <div className="py-16 relative">
         <h1 className="text-3xl md:text-5xl font-bold text-white">
           Market <span className="gradient-text">Overview</span>
         </h1>
-        <p className="text-lg text-[#6b7280] mt-3">Real-time Treasury rates, spreads, and bond analytics.</p>
+        <p className="text-lg text-[#94a3b8] mt-3">Real-time Treasury rates, spreads, and bond analytics.</p>
       </div>
 
       {/* Key Rates */}
@@ -58,7 +59,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-3 gap-6 mb-16">
         {/* Credit Spreads */}
         <div className="card">
-          <h3 className="text-sm font-medium text-[#6b7280] mb-6 uppercase tracking-wide">Credit Spreads</h3>
+          <h3 className="text-sm font-medium text-[#94a3b8] mb-6 uppercase tracking-wide">Credit Spreads</h3>
           <div className="space-y-4">
             {[
               { label: "IG (A-rated)", spread: 85, change: -2 },
@@ -70,7 +71,7 @@ export default function Dashboard() {
                 <span className="text-sm text-white/80">{s.label}</span>
                 <div className="text-right">
                   <span className="font-mono text-white">{s.spread} bps</span>
-                  <span className={`ml-2 text-xs ${s.change > 0 ? "text-[#ef4444]" : "text-[#22c55e]"}`}>
+                  <span className={`ml-2 text-xs ${s.change > 0 ? "text-[#fb2c36]" : "text-[#22c55e]"}`}>
                     {s.change > 0 ? "+" : ""}{s.change}
                   </span>
                 </div>
@@ -81,7 +82,7 @@ export default function Dashboard() {
 
         {/* Bond Universe */}
         <div className="card">
-          <h3 className="text-sm font-medium text-[#6b7280] mb-6 uppercase tracking-wide">Bond Universe</h3>
+          <h3 className="text-sm font-medium text-[#94a3b8] mb-6 uppercase tracking-wide">Bond Universe</h3>
           <div className="space-y-4">
             <div className="flex justify-between"><span className="text-sm text-white/80">Treasuries</span><span className="font-mono text-white">{treasuryCount}</span></div>
             <div className="flex justify-between"><span className="text-sm text-white/80">Corporate</span><span className="font-mono text-white">{corpCount}</span></div>
@@ -92,12 +93,12 @@ export default function Dashboard() {
 
         {/* Top Movers */}
         <div className="card">
-          <h3 className="text-sm font-medium text-[#6b7280] mb-6 uppercase tracking-wide">Top Movers</h3>
+          <h3 className="text-sm font-medium text-[#94a3b8] mb-6 uppercase tracking-wide">Top Movers</h3>
           <div className="space-y-3">
             {topMovers.map((m) => (
               <div key={m.issuer} className="flex justify-between items-center text-sm">
                 <span className="truncate max-w-[180px] text-white/80">{m.issuer}</span>
-                <span className={`font-mono ${m.change > 0 ? "text-[#22c55e]" : "text-[#ef4444]"}`}>
+                <span className={`font-mono ${m.change > 0 ? "text-[#22c55e]" : "text-[#fb2c36]"}`}>
                   {m.change > 0 ? "+" : ""}{m.change.toFixed(2)}
                 </span>
               </div>
@@ -111,7 +112,7 @@ export default function Dashboard() {
         <h2 className="text-2xl font-bold text-white mb-2">
           Analytics <span className="gradient-text">Tools</span>
         </h2>
-        <p className="text-[#6b7280] mb-8">Everything you need for bond analysis.</p>
+        <p className="text-[#94a3b8] mb-8">Everything you need for bond analysis.</p>
         <div className="grid grid-cols-3 gap-6">
           {tools.map((t) => (
             <Link key={t.href} href={t.href} className="card hover:border-[#8b5cf6]/30 transition-all group">
@@ -119,7 +120,7 @@ export default function Dashboard() {
                 <span className="text-2xl">{t.icon}</span>
                 <span className="font-medium text-white group-hover:text-white transition-colors">{t.label}</span>
               </div>
-              <p className="text-sm text-[#6b7280]">{t.desc}</p>
+              <p className="text-sm text-[#94a3b8]">{t.desc}</p>
             </Link>
           ))}
         </div>

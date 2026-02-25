@@ -70,7 +70,7 @@ export default function CashFlowPage() {
         <h1 className="text-3xl md:text-5xl font-bold text-white">
           Cash-Flow <span className="gradient-text">Calendar</span>
         </h1>
-        <p className="text-lg text-[#6b7280] mt-3">Track your portfolio income over time.</p>
+        <p className="text-lg text-[#94a3b8] mt-3">Track your portfolio income over time.</p>
       </div>
 
       <div className="grid grid-cols-3 gap-6 mb-8">
@@ -80,8 +80,8 @@ export default function CashFlowPage() {
         </div>
         <div className="card">
           <p className="stat-label">Income at Risk</p>
-          <p className="stat-number !text-[#ef4444]" style={{ background: "none", WebkitTextFillColor: "#ef4444" }}>${atRisk.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-          <p className="text-xs text-[#6b7280] mt-2">From BB+ and below rated bonds</p>
+          <p className="stat-number !text-[#fb2c36]" style={{ background: "none", WebkitTextFillColor: "#fb2c36" }}>${atRisk.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+          <p className="text-xs text-[#94a3b8] mt-2">From BB+ and below rated bonds</p>
         </div>
         <div className="card">
           <p className="stat-label">Positions</p>
@@ -92,7 +92,7 @@ export default function CashFlowPage() {
       <div className="flex gap-2 mb-8">
         {(["monthly", "quarterly", "annual"] as const).map((v) => (
           <button key={v} onClick={() => setView(v)}
-            className={`px-5 py-2 rounded-full text-sm transition-colors capitalize ${view === v ? "bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] text-white" : "border border-white/10 text-[#6b7280] hover:bg-white/5"}`}>
+            className={`px-5 py-2 rounded-full text-sm transition-colors capitalize ${view === v ? "bg-gradient-to-r from-[#6366f1] to-[#8b5cf6] text-white" : "border border-white/10 text-[#94a3b8] hover:bg-white/5"}`}>
             {v}
           </button>
         ))}
@@ -108,17 +108,17 @@ export default function CashFlowPage() {
                 <h3 className="font-medium text-white">{period}</h3>
                 <div className="flex gap-4 text-sm">
                   {couponTotal > 0 && <span className="text-[#22c55e]">Coupons: ${couponTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>}
-                  {principalTotal > 0 && <span className="text-[#3b82f6]">Principal: ${principalTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>}
+                  {principalTotal > 0 && <span className="text-[#6366f1]">Principal: ${principalTotal.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>}
                 </div>
               </div>
               <div className="space-y-1">
                 {pFlows.map((f, i) => (
                   <div key={i} className="flex items-center justify-between text-sm py-1.5">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-[#6b7280] w-24">{f.date}</span>
-                      <span className={`text-xs px-2.5 py-0.5 rounded-full ${f.type === "coupon" ? "bg-[#22c55e]/10 text-[#22c55e]" : "bg-[#3b82f6]/10 text-[#3b82f6]"}`}>{f.type}</span>
+                      <span className="text-xs text-[#94a3b8] w-24">{f.date}</span>
+                      <span className={`text-xs px-2.5 py-0.5 rounded-full ${f.type === "coupon" ? "bg-[#22c55e]/10 text-[#22c55e]" : "bg-[#6366f1]/10 text-[#6366f1]"}`}>{f.type}</span>
                       <span className="truncate max-w-[200px] text-white/80">{f.issuer}</span>
-                      {ratingRisk(f.rating) === "high" && <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ef4444]/10 text-[#ef4444]">⚠ High Risk</span>}
+                      {ratingRisk(f.rating) === "high" && <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#fb2c36]/10 text-[#fb2c36]">⚠ High Risk</span>}
                       {ratingRisk(f.rating) === "medium" && <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#f59e0b]/10 text-[#f59e0b]">⚡ Medium</span>}
                     </div>
                     <span className="font-mono text-white">${f.amount.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>

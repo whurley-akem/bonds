@@ -52,26 +52,26 @@ export default function LadderBuilder() {
         <h1 className="text-3xl md:text-5xl font-bold text-white">
           Ladder <span className="gradient-text">Builder</span>
         </h1>
-        <p className="text-lg text-[#6b7280] mt-3">Auto-generate optimized bond ladders.</p>
+        <p className="text-lg text-[#94a3b8] mt-3">Auto-generate optimized bond ladders.</p>
       </div>
 
       <div className="grid grid-cols-4 gap-6 mb-8">
         <div className="card !p-5">
-          <label className="text-sm text-[#6b7280] block mb-2">Investment Amount ($)</label>
+          <label className="text-sm text-[#94a3b8] block mb-2">Investment Amount ($)</label>
           <input type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="w-full" step="10000" />
         </div>
         <div className="card !p-5">
-          <label className="text-sm text-[#6b7280] block mb-2">Income Target ($/{incomeFreq === "monthly" ? "mo" : "qtr"})</label>
+          <label className="text-sm text-[#94a3b8] block mb-2">Income Target ($/{incomeFreq === "monthly" ? "mo" : "qtr"})</label>
           <input type="number" value={incomeTarget} onChange={(e) => setIncomeTarget(Number(e.target.value))} className="w-full" />
         </div>
         <div className="card !p-5">
-          <label className="text-sm text-[#6b7280] block mb-2">Min Credit Rating</label>
+          <label className="text-sm text-[#94a3b8] block mb-2">Min Credit Rating</label>
           <select value={minRating} onChange={(e) => setMinRating(e.target.value)} className="w-full">
             {ratingOrder.map((r) => <option key={r}>{r}</option>)}
           </select>
         </div>
         <div className="card !p-5">
-          <label className="text-sm text-[#6b7280] block mb-2">Bond Type</label>
+          <label className="text-sm text-[#94a3b8] block mb-2">Bond Type</label>
           <select value={bondType} onChange={(e) => setBondType(e.target.value)} className="w-full">
             <option value="All">All Types</option>
             <option>Treasury</option>
@@ -97,7 +97,7 @@ export default function LadderBuilder() {
       </div>
 
       <div className="card mb-8">
-        <h3 className="text-sm font-medium text-[#6b7280] uppercase tracking-wide mb-6">Ladder Timeline</h3>
+        <h3 className="text-sm font-medium text-[#94a3b8] uppercase tracking-wide mb-6">Ladder Timeline</h3>
         <div className="space-y-3">
           {ladder.map((rung, i) => {
             const yrs = (new Date(rung.bond.maturityDate).getTime() - Date.now()) / (365.25 * 24 * 60 * 60 * 1000);
@@ -106,10 +106,10 @@ export default function LadderBuilder() {
             return (
               <div key={i} className="flex items-center gap-4">
                 <span className="text-sm w-40 truncate text-white/80">{rung.bond.issuer}</span>
-                <div className="flex-1 h-8 bg-[#0a0a12] rounded-full relative overflow-hidden">
+                <div className="flex-1 h-8 bg-[#0f0f1a] rounded-full relative overflow-hidden">
                   <div
                     className="h-full rounded-full flex items-center px-3 text-xs font-mono text-white"
-                    style={{ width: `${width}%`, background: `linear-gradient(90deg, #3b82f6, #8b5cf6)` }}
+                    style={{ width: `${width}%`, background: `linear-gradient(90deg, #6366f1, #8b5cf6)` }}
                   >
                     {rung.bond.maturityDate} · {rung.bond.ytm}%
                   </div>

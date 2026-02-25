@@ -46,7 +46,7 @@ export default function Screener() {
         <h1 className="text-3xl md:text-5xl font-bold text-white">
           Bond <span className="gradient-text">Screener</span>
         </h1>
-        <p className="text-lg text-[#6b7280] mt-3">Filter and analyze across 50+ bonds.</p>
+        <p className="text-lg text-[#94a3b8] mt-3">Filter and analyze across 50+ bonds.</p>
       </div>
 
       <div className="flex gap-3 flex-wrap mb-8">
@@ -64,7 +64,7 @@ export default function Screener() {
         </select>
         <input type="number" placeholder="Min Yield %" value={yieldMin} onChange={(e) => setYieldMin(e.target.value)} className="w-32 text-sm" step="0.1" />
         <input type="number" placeholder="Max Yield %" value={yieldMax} onChange={(e) => setYieldMax(e.target.value)} className="w-32 text-sm" step="0.1" />
-        <span className="text-sm text-[#6b7280] self-center">{filtered.length} bonds</span>
+        <span className="text-sm text-[#94a3b8] self-center">{filtered.length} bonds</span>
       </div>
 
       <div className="card !p-0 overflow-hidden">
@@ -87,13 +87,13 @@ export default function Screener() {
                 <tr key={b.cusip}>
                   <td className="font-mono text-xs">{b.cusip}</td>
                   <td className="text-white">{b.issuer}</td>
-                  <td><span className={`text-xs px-2.5 py-0.5 rounded-full ${b.type === "Treasury" ? "bg-[#3b82f6]/15 text-[#3b82f6]" : b.type === "Municipal" ? "bg-[#8b5cf6]/15 text-[#8b5cf6]" : "bg-[#f59e0b]/15 text-[#f59e0b]"}`}>{b.type}</span></td>
+                  <td><span className={`text-xs px-2.5 py-0.5 rounded-full ${b.type === "Treasury" ? "bg-[#6366f1]/15 text-[#6366f1]" : b.type === "Municipal" ? "bg-[#8b5cf6]/15 text-[#8b5cf6]" : "bg-[#f59e0b]/15 text-[#f59e0b]"}`}>{b.type}</span></td>
                   <td>{b.coupon.toFixed(3)}%</td>
                   <td>{b.maturityDate}</td>
                   <td className="font-mono text-white">{b.ytm.toFixed(2)}%</td>
                   <td className="font-mono">${b.price.toFixed(2)}</td>
                   <td>{b.rating}</td>
-                  <td className="text-[#6b7280]">{b.sector}</td>
+                  <td className="text-[#94a3b8]">{b.sector}</td>
                 </tr>
               ))}
             </tbody>

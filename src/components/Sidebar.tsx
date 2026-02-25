@@ -18,10 +18,10 @@ export default function Sidebar() {
   const today = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-60 bg-[#111827] border-r border-[#2a2f3e] flex flex-col z-50">
-      <div className="p-5 border-b border-[#2a2f3e]">
+    <aside className="fixed left-0 top-0 h-screen w-60 bg-[#16162a] border-r border-[rgba(255,255,255,0.05)] flex flex-col z-50">
+      <div className="p-5 border-b border-[rgba(255,255,255,0.05)]">
         <h1 className="text-xl font-bold tracking-tight">
-          <span className="text-[#3b82f6]">Bonds</span>
+          <span className="text-[#6366f1]">Bonds</span>
         </h1>
         <p className="text-xs text-[#94a3b8] mt-1">{today}</p>
       </div>
@@ -34,7 +34,7 @@ export default function Sidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 active
-                  ? "bg-[#3b82f6]/15 text-[#3b82f6]"
+                  ? "bg-[#6366f1]/15 text-[#6366f1]"
                   : "text-[#94a3b8] hover:text-white hover:bg-white/5"
               }`}
             >
@@ -44,7 +44,7 @@ export default function Sidebar() {
           );
         })}
       </nav>
-      <div className="p-4 border-t border-[#2a2f3e] text-xs text-[#94a3b8]">
+      <div className="p-4 border-t border-[rgba(255,255,255,0.05)] text-xs text-[#94a3b8]">
         Bond Analytics v1.0
       </div>
     </aside>
