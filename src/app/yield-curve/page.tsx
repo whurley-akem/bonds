@@ -25,10 +25,10 @@ export default function YieldCurvePage() {
     const chart = createChart(chartRef.current, {
       width: chartRef.current.clientWidth,
       height: 420,
-      layout: { background: { color: "#1a1f2e" }, textColor: "#94a3b8" },
-      grid: { vertLines: { color: "#2a2f3e" }, horzLines: { color: "#2a2f3e" } },
-      rightPriceScale: { borderColor: "#2a2f3e" },
-      timeScale: { borderColor: "#2a2f3e" },
+      layout: { background: { color: "transparent" }, textColor: "#6b7280" },
+      grid: { vertLines: { color: "rgba(255,255,255,0.03)" }, horzLines: { color: "rgba(255,255,255,0.03)" } },
+      rightPriceScale: { borderColor: "rgba(255,255,255,0.05)" },
+      timeScale: { borderColor: "rgba(255,255,255,0.05)" },
     });
     chartApi.current = chart;
 
@@ -58,56 +58,59 @@ export default function YieldCurvePage() {
   const spread = ((getRate(spreadTo) - getRate(spreadFrom)) * 100).toFixed(0);
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-2xl font-bold">Treasury Yield Curve</h2>
+    <div>
+      <div className="py-16">
+        <h1 className="text-3xl md:text-5xl font-bold text-white">
+          Treasury <span className="gradient-text">Yield Curve</span>
+        </h1>
+        <p className="text-lg text-[#6b7280] mt-3">Interactive yield curves with spread analysis.</p>
+      </div>
 
-      <div className="flex gap-3 flex-wrap">
+      <div className="flex gap-3 flex-wrap mb-8">
         {yieldCurves.map((curve, i) => (
           <button
             key={i}
             onClick={() => toggleCurve(i)}
-            className={`px-4 py-2 rounded-lg text-sm border transition-colors ${
+            className={`px-4 py-2 rounded-full text-sm border transition-colors ${
               activeCurves.has(i)
-                ? "border-[var(--blue)] bg-[var(--blue)]/15 text-white"
-                : "border-[#2a2f3e] text-[#94a3b8] hover:border-[#94a3b8]"
+                ? "border-white/20 text-white"
+                : "border-white/5 text-[#6b7280] hover:border-white/10"
             }`}
-            style={activeCurves.has(i) ? { borderColor: curve.color, background: `${curve.color}20` } : {}}
+            style={activeCurves.has(i) ? { borderColor: `${curve.color}60`, background: `${curve.color}15` } : {}}
           >
-            <span className="inline-block w-3 h-3 rounded-full mr-2" style={{ background: curve.color }} />
+            <span className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ background: curve.color }} />
             {curve.label}
           </button>
         ))}
       </div>
 
-      <div className="bg-[#1a1f2e] border border-[#2a2f3e] rounded-xl p-5">
+      <div className="card mb-8">
         <div ref={chartRef} />
       </div>
 
-      {/* Key Rates Table */}
-      <div className="bg-[#1a1f2e] border border-[#2a2f3e] rounded-xl p-5">
-        <h3 className="text-sm font-medium text-[#94a3b8] mb-3 uppercase tracking-wide">Current Key Rates</h3>
-        <div className="flex gap-4 flex-wrap">
+      <div className="card mb-8">
+        <h3 className="text-sm font-medium text-[#6b7280] mb-4 uppercase tracking-wide">Current Key Rates</h3>
+        <div className="flex gap-6 flex-wrap">
           {currentCurve.data.map((d) => (
             <div key={d.tenor} className="text-center">
-              <p className="text-xs text-[#94a3b8]">{d.tenor}</p>
-              <p className="font-mono font-medium">{d.rate.toFixed(2)}%</p>
+              <p className="text-xs text-[#6b7280] mb-1">{d.tenor}</p>
+              <p className="font-mono font-medium text-white">{d.rate.toFixed(2)}%</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Spread Calculator */}
-      <div className="bg-[#1a1f2e] border border-[#2a2f3e] rounded-xl p-5">
-        <h3 className="text-sm font-medium text-[#94a3b8] mb-3 uppercase tracking-wide">Spread Calculator</h3>
+      <div className="card">
+        <h3 className="text-sm font-medium text-[#6b7280] mb-4 uppercase tracking-wide">Spread Calculator</h3>
         <div className="flex items-center gap-4">
           <select value={spreadTo} onChange={(e) => setSpreadTo(e.target.value)} className="text-sm">
             {currentCurve.data.map((d) => <option key={d.tenor} value={d.tenor}>{d.tenor}</option>)}
           </select>
-          <span className="text-[#94a3b8]">minus</span>
+          <span className="text-[#6b7280]">minus</span>
           <select value={spreadFrom} onChange={(e) => setSpreadFrom(e.target.value)} className="text-sm">
             {currentCurve.data.map((d) => <option key={d.tenor} value={d.tenor}>{d.tenor}</option>)}
           </select>
-          <span className="text-[#94a3b8]">=</span>
+          <span className="text-[#6b7280]">=</span>
           <span className={`text-xl font-bold font-mono ${Number(spread) >= 0 ? "text-[#22c55e]" : "text-[#ef4444]"}`}>
             {spread} bps
           </span>

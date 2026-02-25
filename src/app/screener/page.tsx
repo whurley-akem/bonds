@@ -41,10 +41,15 @@ export default function Screener() {
     sortKey === col ? <span className="ml-1">{sortDir === "asc" ? "↑" : "↓"}</span> : null;
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-2xl font-bold">Bond Screener</h2>
+    <div>
+      <div className="py-16">
+        <h1 className="text-3xl md:text-5xl font-bold text-white">
+          Bond <span className="gradient-text">Screener</span>
+        </h1>
+        <p className="text-lg text-[#6b7280] mt-3">Filter and analyze across 50+ bonds.</p>
+      </div>
 
-      <div className="flex gap-4 flex-wrap">
+      <div className="flex gap-3 flex-wrap mb-8">
         <select value={bondType} onChange={(e) => setBondType(e.target.value)} className="text-sm">
           <option value="All">All Types</option>
           <option>Treasury</option>
@@ -57,12 +62,12 @@ export default function Screener() {
         <select value={sectorFilter} onChange={(e) => setSectorFilter(e.target.value)} className="text-sm">
           {sectors.map((s) => <option key={s}>{s}</option>)}
         </select>
-        <input type="number" placeholder="Min Yield %" value={yieldMin} onChange={(e) => setYieldMin(e.target.value)} className="w-28 text-sm" step="0.1" />
-        <input type="number" placeholder="Max Yield %" value={yieldMax} onChange={(e) => setYieldMax(e.target.value)} className="w-28 text-sm" step="0.1" />
-        <span className="text-sm text-[#94a3b8] self-center">{filtered.length} bonds</span>
+        <input type="number" placeholder="Min Yield %" value={yieldMin} onChange={(e) => setYieldMin(e.target.value)} className="w-32 text-sm" step="0.1" />
+        <input type="number" placeholder="Max Yield %" value={yieldMax} onChange={(e) => setYieldMax(e.target.value)} className="w-32 text-sm" step="0.1" />
+        <span className="text-sm text-[#6b7280] self-center">{filtered.length} bonds</span>
       </div>
 
-      <div className="bg-[#1a1f2e] border border-[#2a2f3e] rounded-xl overflow-hidden">
+      <div className="card !p-0 overflow-hidden">
         <div className="overflow-x-auto">
           <table>
             <thead>
@@ -71,7 +76,7 @@ export default function Screener() {
                   ["cusip", "CUSIP"], ["issuer", "Issuer"], ["type", "Type"], ["coupon", "Coupon"],
                   ["maturityDate", "Maturity"], ["ytm", "YTM"], ["price", "Price"], ["rating", "Rating"], ["sector", "Sector"],
                 ] as [SortKey, string][]).map(([key, label]) => (
-                  <th key={key} className="cursor-pointer hover:text-white" onClick={() => toggleSort(key)}>
+                  <th key={key} className="cursor-pointer hover:text-white transition-colors" onClick={() => toggleSort(key)}>
                     {label}<SortIcon col={key} />
                   </th>
                 ))}
@@ -81,14 +86,14 @@ export default function Screener() {
               {filtered.map((b) => (
                 <tr key={b.cusip}>
                   <td className="font-mono text-xs">{b.cusip}</td>
-                  <td>{b.issuer}</td>
-                  <td><span className={`text-xs px-2 py-0.5 rounded-full ${b.type === "Treasury" ? "bg-[#3b82f6]/20 text-[#3b82f6]" : b.type === "Municipal" ? "bg-[#8b5cf6]/20 text-[#8b5cf6]" : "bg-[#f59e0b]/20 text-[#f59e0b]"}`}>{b.type}</span></td>
+                  <td className="text-white">{b.issuer}</td>
+                  <td><span className={`text-xs px-2.5 py-0.5 rounded-full ${b.type === "Treasury" ? "bg-[#3b82f6]/15 text-[#3b82f6]" : b.type === "Municipal" ? "bg-[#8b5cf6]/15 text-[#8b5cf6]" : "bg-[#f59e0b]/15 text-[#f59e0b]"}`}>{b.type}</span></td>
                   <td>{b.coupon.toFixed(3)}%</td>
                   <td>{b.maturityDate}</td>
-                  <td className="font-mono">{b.ytm.toFixed(2)}%</td>
+                  <td className="font-mono text-white">{b.ytm.toFixed(2)}%</td>
                   <td className="font-mono">${b.price.toFixed(2)}</td>
                   <td>{b.rating}</td>
-                  <td className="text-[#94a3b8]">{b.sector}</td>
+                  <td className="text-[#6b7280]">{b.sector}</td>
                 </tr>
               ))}
             </tbody>
